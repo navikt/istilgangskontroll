@@ -11,9 +11,9 @@ val logbackSyslog4jVersion = "1.0.0"
 val logstashEncoder = "9.0"
 val micrometerRegistry = "1.18.0"
 val mockk = "1.14.12"
-val nimbusJoseJwt = "10.10"
+val nimbusJoseJwt = "10.11"
 val jedis = "7.5.3"
-val microsoftGraphVersion = "6.72.0"
+val microsoftGraphVersion = "6.74.0"
 
 plugins {
     kotlin("jvm") version "2.4.21"
