@@ -38,6 +38,7 @@ fun main() {
             },
             HostAndPort(valkeyConfig.host, valkeyConfig.port),
             DefaultJedisClientConfig.builder()
+                .autoNegotiateProtocol(false)
                 .ssl(valkeyConfig.ssl)
                 .user(valkeyConfig.valkeyUsername)
                 .password(valkeyConfig.valkeyPassword)
