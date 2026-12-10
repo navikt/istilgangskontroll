@@ -22,7 +22,6 @@ class GraphApiClient(
     private val adRoller: AdRoller,
 ) {
     val syfoTilgangAdGrupper = setOf(
-        adRoller.SYFO_LEGACY.id,
         adRoller.SYFO_FULL.id,
         adRoller.SYFO_LES.id,
         adRoller.SYFO_LES_MIDLERTIDIG.id,
