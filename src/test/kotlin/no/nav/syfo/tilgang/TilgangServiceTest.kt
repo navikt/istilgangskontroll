@@ -32,7 +32,6 @@ class TilgangServiceTest {
         cacheExpirationSeconds = externalMockEnvironment.environment.cacheExpirationSeconds,
     )
 
-
     private fun verifyCacheSet(exactly: Int, key: String = "", harTilgang: Boolean = true) {
         verify(exactly = exactly) {
             valkeyStore.setObject(
