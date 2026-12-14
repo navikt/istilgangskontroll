@@ -29,6 +29,7 @@ fun Application.testApiModule(
         baseUrl = externalMockEnvironment.environment.clients.graphApiUrl,
         valkeyStore = valkeyStore,
         adRoller = adRoller,
+        cacheExpirationSeconds = externalMockEnvironment.environment.cacheExpirationSeconds,
     )
 
     val tilgangsmaskinClient = TilgangsmaskinClient(

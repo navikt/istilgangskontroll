@@ -133,6 +133,8 @@ spec:
       value: "prod-gcp.tilgangsmaskin.populasjonstilgangskontroll"
     - name: TILGANGSMASKIN_URL
       value: "http://populasjonstilgangskontroll.tilgangsmaskin"
+    - name: CACHE_EXPIRATION_SECONDS
+      value: "3600"
 
     - name: ROLE_SYFO_ID
       value: "100e88eb-79af-4136-8bfe-f79b32021f43" # 0000-GA-SYFO-SENSITIV

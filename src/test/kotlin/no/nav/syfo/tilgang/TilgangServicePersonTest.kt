@@ -28,9 +28,9 @@ class TilgangServicePersonTest {
         adRoller = adRoller,
         valkeyStore = valkeyStore,
         tilgangsmaskin = tilgangsmaskin,
+        cacheExpirationSeconds = externalMockEnvironment.environment.cacheExpirationSeconds,
     )
 
-    private val TWELVE_HOURS_IN_SECONDS = 12 * 60 * 60L
     private val appName = "anyApp"
 
     private val validToken = Token(
@@ -79,7 +79,7 @@ class TilgangServicePersonTest {
                 valkeyStore.setObject(
                     key = cacheKey,
                     value = any<Tilgang>(),
-                    expireSeconds = TWELVE_HOURS_IN_SECONDS,
+                    expireSeconds = externalMockEnvironment.environment.cacheExpirationSeconds,
                 )
             }
         }

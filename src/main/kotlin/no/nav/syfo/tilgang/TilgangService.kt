@@ -28,6 +28,7 @@ class TilgangService(
     val adRoller: AdRoller,
     val valkeyStore: IValkeyStore,
     val tilgangsmaskin: TilgangsmaskinClient,
+    private val cacheExpirationSeconds: Long,
     private val backgroundScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
 ) {
     suspend fun getVeileder(
@@ -64,7 +65,7 @@ class TilgangService(
                     valkeyStore.setObject(
                         key = cacheKey,
                         value = tilgang,
-                        expireSeconds = TWELVE_HOURS_IN_SECS
+                        expireSeconds = cacheExpirationSeconds
                     )
                 }
             }
@@ -89,7 +90,7 @@ class TilgangService(
                     valkeyStore.setObject(
                         key = cacheKey,
                         value = tilgang,
-                        expireSeconds = TWELVE_HOURS_IN_SECS
+                        expireSeconds = cacheExpirationSeconds
                     )
                 }
             }
@@ -114,7 +115,7 @@ class TilgangService(
                     valkeyStore.setObject(
                         key = cacheKey,
                         value = tilgang,
-                        expireSeconds = TWELVE_HOURS_IN_SECS
+                        expireSeconds = cacheExpirationSeconds
                     )
                 }
             }
@@ -235,7 +236,7 @@ class TilgangService(
                                 valkeyStore.setObject(
                                     key = cacheKey,
                                     value = tilgang,
-                                    expireSeconds = TWELVE_HOURS_IN_SECS
+                                    expireSeconds = cacheExpirationSeconds
                                 )
                             }
                             personident to tilgang
@@ -295,7 +296,7 @@ class TilgangService(
                 valkeyStore.setObject(
                     key = cacheKey,
                     value = tilgang,
-                    expireSeconds = TWELVE_HOURS_IN_SECS
+                    expireSeconds = cacheExpirationSeconds
                 )
             }
         }
@@ -353,6 +354,5 @@ class TilgangService(
         const val TILGANG_TIL_FINNFASTLEGE_PREFIX = "tilgang-til-finnfastlege-"
         const val TILGANG_TIL_ENHET_PREFIX = "tilgang-til-enhet-"
         const val TILGANG_TIL_PERSON_PREFIX = "tilgang-til-person-"
-        const val TWELVE_HOURS_IN_SECS = 12 * 60 * 60L
     }
 }

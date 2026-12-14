@@ -31,6 +31,8 @@ fun testEnvironment() = Environment(
 
     papirsykmeldingId = "papirsykmeldingId",
 
+    cacheExpirationSeconds = 3600L,
+
     clients = ClientsEnvironment(
         graphApiUrl = "graphApiClientUrl",
         tilgangsmaskin = ClientEnvironment(

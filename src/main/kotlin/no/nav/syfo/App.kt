@@ -57,6 +57,7 @@ fun main() {
         baseUrl = environment.clients.graphApiUrl,
         valkeyStore = valkeyStore,
         adRoller = adRoller,
+        cacheExpirationSeconds = environment.cacheExpirationSeconds,
     )
 
     val tilgangsmaskin = TilgangsmaskinClient(

@@ -20,6 +20,7 @@ class GraphApiClient(
     private val baseUrl: String,
     private val valkeyStore: IValkeyStore,
     private val adRoller: AdRoller,
+    private val cacheExpirationSeconds: Long,
 ) {
     val syfoTilgangAdGrupper = setOf(
         adRoller.SYFO_FULL.id,
@@ -48,7 +49,7 @@ class GraphApiClient(
                 valkeyStore.setObject(
                     key = cacheKey,
                     value = grupper,
-                    expireSeconds = TWELVE_HOURS_IN_SECS,
+                    expireSeconds = cacheExpirationSeconds,
                 )
             }
 
@@ -122,7 +123,6 @@ class GraphApiClient(
     companion object {
         private const val MS_GRAPH_API_CACHE_VEILEDER_GRUPPER_PREFIX = "msGraphapiVeilederGrupper-"
         private val log = LoggerFactory.getLogger(GraphApiClient::class.java)
-        const val TWELVE_HOURS_IN_SECS = 12 * 60 * 60L
         fun cacheKeyVeilederGrupper(veilederIdent: String) = "$MS_GRAPH_API_CACHE_VEILEDER_GRUPPER_PREFIX$veilederIdent"
     }
 }
