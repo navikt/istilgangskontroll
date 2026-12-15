@@ -30,6 +30,8 @@ data class Environment(
 
     val papirsykmeldingId: String = getEnvVar("ROLE_PAPIRSYKMELDING_ID"),
 
+    val cacheExpirationSeconds: Long = getEnvVar("CACHE_EXPIRATION_SECONDS", DEFAULT_CACHE_EXPIRATION_SECONDS).toLong(),
+
     val clients: ClientsEnvironment = ClientsEnvironment(
         graphApiUrl = getEnvVar("GRAPHAPI_URL"),
         tilgangsmaskin = ClientEnvironment(
@@ -38,6 +40,8 @@ data class Environment(
         ),
     ),
 )
+
+private const val DEFAULT_CACHE_EXPIRATION_SECONDS = "3600"
 
 fun getEnvVar(varName: String, defaultValue: String? = null) =
     System.getenv(varName) ?: defaultValue ?: throw RuntimeException("Missing required variable \"$varName\"")

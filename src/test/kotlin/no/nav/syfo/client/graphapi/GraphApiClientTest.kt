@@ -37,6 +37,7 @@ class GraphApiClientTest {
         baseUrl = externalMockEnvironment.environment.clients.graphApiUrl,
         valkeyStore = valkeyStore,
         adRoller = adRoller,
+        cacheExpirationSeconds = externalMockEnvironment.environment.cacheExpirationSeconds,
     )
 
     val validToken = generateJWT(
@@ -95,7 +96,7 @@ class GraphApiClientTest {
                 Gruppe(uuid = requireNotNull(syfoGroup.id), adGruppenavn = syfoGroup.displayName),
                 Gruppe(uuid = requireNotNull(enhetGroup.id), adGruppenavn = enhetGroup.displayName),
             ),
-            expireSeconds = GraphApiClient.TWELVE_HOURS_IN_SECS,
+            expireSeconds = externalMockEnvironment.environment.cacheExpirationSeconds,
         )
 
         val grupper = runBlocking {

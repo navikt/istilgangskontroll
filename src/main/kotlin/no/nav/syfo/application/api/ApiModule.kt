@@ -45,6 +45,7 @@ fun Application.apiModule(
         adRoller = adRoller,
         valkeyStore = valkeyStore,
         tilgangsmaskin = tilgangsmaskin,
+        cacheExpirationSeconds = environment.cacheExpirationSeconds,
     )
 
     routing {

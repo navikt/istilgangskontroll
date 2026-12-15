@@ -29,9 +29,8 @@ class TilgangServiceTest {
         adRoller = adRoller,
         valkeyStore = valkeyStore,
         tilgangsmaskin = tilgangsmaskin,
+        cacheExpirationSeconds = externalMockEnvironment.environment.cacheExpirationSeconds,
     )
-
-    private val TWELVE_HOURS_IN_SECONDS = 12 * 60 * 60L
 
     private fun verifyCacheSet(exactly: Int, key: String = "", harTilgang: Boolean = true) {
         verify(exactly = exactly) {
@@ -43,7 +42,7 @@ class TilgangServiceTest {
                     finnfastlegeTilgang = true,
                     legacyTilgang = false,
                 ),
-                expireSeconds = TWELVE_HOURS_IN_SECONDS
+                expireSeconds = externalMockEnvironment.environment.cacheExpirationSeconds
             )
         }
     }
@@ -295,10 +294,10 @@ class TilgangServiceTest {
                 tilgangsmaskin.hasTilgang(validToken, listOf(personident.value, otherPersonident.value), "callId")
             }
             verify(exactly = 1) {
-                valkeyStore.setObject(key = cacheKey1, value = any<Tilgang>(), expireSeconds = TWELVE_HOURS_IN_SECONDS)
+                valkeyStore.setObject(key = cacheKey1, value = any<Tilgang>(), expireSeconds = externalMockEnvironment.environment.cacheExpirationSeconds)
             }
             verify(exactly = 0) {
-                valkeyStore.setObject(key = cacheKey2, value = any<Tilgang>(), expireSeconds = TWELVE_HOURS_IN_SECONDS)
+                valkeyStore.setObject(key = cacheKey2, value = any<Tilgang>(), expireSeconds = externalMockEnvironment.environment.cacheExpirationSeconds)
             }
         }
 
